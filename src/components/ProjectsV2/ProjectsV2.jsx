@@ -18,12 +18,10 @@ const PROJECTS = [
     title: "LyricLike.com",
     href: "https://lyriclike.com/",
     image: LyricLike,
-    // Wider than the 2:1 frame; anchor left so the crop spares the logo.
-    imagePosition: "left center",
     description:
-      "A rhyme finder for writing lyrics. Six kinds of rhyme, syllable counts and scheme analysis, all updating as you type.",
+      "A lyric editor with a rhyme finder built in. Click any word for rhymes that match how it sounds, and the syllable counts and rhyme letters update as you type.",
     year: "2026",
-    stack: ["JavaScript", "Cloudflare Pages + D1"],
+    stack: ["JavaScript", "Cloudflare Pages + D1", "Durable Objects", "Capacitor (iOS)"],
   },
   {
     title: "airy",
