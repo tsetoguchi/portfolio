@@ -11,7 +11,7 @@ import styles from "./ProjectsV2.module.css";
 const PAGE_TITLE = "Projects · tao seto";
 const PAGE_URL = "https://taoseto.com/projects";
 const PAGE_DESCRIPTION =
-  "Software and audio projects by Tao Seto: JUCE audio plugins, web apps, tools, and games.";
+  "Software and audio projects by Tao Seto, including JUCE audio plugins, a songwriting web app and a Valorant stats tool.";
 
 const PROJECTS = [
   {
@@ -30,7 +30,7 @@ const PROJECTS = [
     href: "https://github.com/tsetoguchi/airy",
     image: airyPoster,
     description:
-      "A real-time oscilloscope audio plugin. Visually pleasing and has an adjustable zoom knob.",
+      "A real-time oscilloscope audio plugin. It draws the waveform as the audio plays, and a knob lets you zoom in and out.",
     year: "2026",
     stack: ["C++", "JUCE DSP"],
   },
@@ -39,7 +39,7 @@ const PROJECTS = [
     href: "https://github.com/tsetoguchi/CurrentlyVST",
     image: CurrentlyVST,
     description:
-      "Built for DAWs that give you no clear time display. It puts the playhead's timecode on screen and sizes itself to whatever resolution it lands on.",
+      "A plugin for DAWs that don't have a clear time display. It puts the playhead's timecode on screen and resizes to fit your screen resolution.",
     year: "2025",
     stack: ["C++", "JUCE", "AudioPlayHead API"],
   },
@@ -48,7 +48,7 @@ const PROJECTS = [
     href: "https://github.com/tsetoguchi/Valolytics",
     image: Valorant,
     description:
-      "Point it at a VLR tournament's match pages and it scrapes the results, rates every team by ELO, and weighs a given matchup.",
+      "Give it a VLR tournament's match pages and it scrapes the results, rates every team by ELO, and predicts how a given matchup goes.",
     year: "2025",
     stack: ["Python", "selectolax", "pandas"],
   },
@@ -57,7 +57,7 @@ const PROJECTS = [
     href: "https://github.com/tsetoguchi/The-Slushie-Machine",
     image: TheSlushieMachine,
     description:
-      "An audio processing plugin that is comprised of a mysterious chain of effects. Heavily inspired by great sounding applications with simple GUIs.",
+      "An effects plugin that runs your audio through a chain of chorus, delay, filtering, distortion, widening and a limiter. Five knobs control the whole chain, since we wanted it simple to use.",
     year: "2023",
     stack: ["C++", "JUCE DSP", "VST3"],
   },

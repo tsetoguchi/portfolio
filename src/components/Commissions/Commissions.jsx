@@ -8,11 +8,11 @@ import { ServiceCards } from "./ServiceCards";
 const PAGE_TITLE = "Commissions · tao seto";
 const PAGE_URL = "https://taoseto.com/commissions";
 const PAGE_DESCRIPTION =
-  "Mixing, mastering, and music technology commissions from Tao Seto. Radio-ready mixdowns, commercial-grade masters, and priority turnaround.";
+  "Mixing, mastering, and music technology commissions from Tao Seto. Mixing and mastering have flat prices, with revisions included.";
 
 // ~74M as of Oct 2026: 59M TikTok views, 5.6M Spotify streams and ~9.1M
 // YouTube views across uploads. Rounded down so the claim stays defensible.
-const TAGLINE = "Producer & engineer behind 70M+ collective views and streams";
+const TAGLINE = "Producer & engineer behind 70M+ views and streams";
 
 const SUBMIT_FAILURE_MESSAGE =
   "Your inquiry couldn't be sent. Please try again, or email commissions@taoseto.com.";

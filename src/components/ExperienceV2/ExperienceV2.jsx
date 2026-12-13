@@ -4,7 +4,7 @@ import styles from './ExperienceV2.module.css';
 const PAGE_TITLE = 'Experience · tao seto';
 const PAGE_URL = 'https://taoseto.com/experience';
 const PAGE_DESCRIPTION =
-  'Tao Seto’s work in music production, audio engineering, and software engineering, including Konac, Rhythmedia, and State Street.';
+  "Tao Seto's work as a music producer (Konac), an audio engineer at Rhythmedia, and a software engineer at State Street.";
 
 // Company logos — add image files to assets/experience/ to enable
 const logos = import.meta.glob('../../../assets/experience/*.{webp,png,jpg,svg}', { eager: true });

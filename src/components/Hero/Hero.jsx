@@ -6,7 +6,7 @@ import heroImage from "../../../assets/hero/heroImage.png";
 const PAGE_TITLE = "tao seto";
 const PAGE_URL = "https://taoseto.com/";
 const PAGE_DESCRIPTION =
-  "Tao Seto is a Tokyo-based audio engineer and developer. Mixing, mastering, and music software from a CS and music technology graduate.";
+  "Tao Seto is a Tokyo-based audio engineer and developer. He mixes and masters music, builds music software, and studied computer science and music technology.";
 
 export const Hero = () => {
   return (
@@ -33,8 +33,7 @@ export const Hero = () => {
             </h1>
             <p className={styles.description}>
               Computer Science and Music Technology graduate with 12+ years in
-              music production and 7+ years in tech. Bridging the gap between
-              artistry and programming.
+              music production and 7+ years in tech.
             </p>
 
             <div className={styles.ctas}>
