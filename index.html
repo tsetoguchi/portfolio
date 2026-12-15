@@ -15,16 +15,19 @@
     <title>tao seto</title>
 
     <!-- SEO -->
-    <meta name="description" content="Tao Seto is a Tokyo-based audio engineer and developer. He mixes and masters music, builds music software, and studied computer science and music technology." />
+    <!-- data-rh hands a tag to react-helmet-async: each page's own copy then
+         replaces it instead of sitting beside it. Crawlers that skip
+         JavaScript still read these home-page values. -->
+    <meta data-rh="true" name="description" content="Tao Seto is a Tokyo-based audio engineer and developer. He mixes and masters music, builds music software, and studied computer science and music technology." />
     <meta name="author" content="Tao Seto" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="tao seto" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:url" content="https://taoseto.com/" />
-    <meta property="og:title" content="tao seto" />
-    <meta property="og:description" content="Tokyo-based audio engineer and developer. He mixes and masters music and builds music software." />
+    <meta data-rh="true" property="og:url" content="https://taoseto.com/" />
+    <meta data-rh="true" property="og:title" content="tao seto" />
+    <meta data-rh="true" property="og:description" content="Tokyo-based audio engineer and developer. He mixes and masters music and builds music software." />
     <meta property="og:image" content="https://taoseto.com/og-image.png?v=2" />
     <meta property="og:image:type" content="image/png" />
     <meta property="og:image:width" content="1200" />
@@ -33,8 +36,8 @@
 
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="tao seto" />
-    <meta name="twitter:description" content="Tokyo-based audio engineer and developer. He mixes and masters music and builds music software." />
+    <meta data-rh="true" name="twitter:title" content="tao seto" />
+    <meta data-rh="true" name="twitter:description" content="Tokyo-based audio engineer and developer. He mixes and masters music and builds music software." />
     <meta name="twitter:image" content="https://taoseto.com/og-image.png?v=2" />
     <meta name="twitter:image:alt" content="tao seto beside the Konac wordmark — Tokyo, music and technology" />
 

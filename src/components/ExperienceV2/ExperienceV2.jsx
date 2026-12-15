@@ -79,7 +79,7 @@ export const ExperienceV2 = () => {
         <meta name="twitter:description" content={PAGE_DESCRIPTION} />
       </Helmet>
 
-      <div className={styles.content} id="content">
+      <div className={styles.content}>
         <header className={styles.pageHeader}>
           <h1 className={styles.pageHeading}>Experience</h1>
         </header>
@@ -102,7 +102,7 @@ export const ExperienceV2 = () => {
               </div>
 
               <div className={styles.entryMeta}>
-                <h3 className={styles.companyName}>
+                <h2 className={styles.companyName}>
                   <a
                     href={entry.url}
                     target="_blank"
@@ -111,7 +111,7 @@ export const ExperienceV2 = () => {
                   >
                     {entry.company}
                   </a>
-                </h3>
+                </h2>
                 <p className={styles.role}>{entry.role}</p>
                 <span className={styles.period}>{entry.period}</span>
               </div>
