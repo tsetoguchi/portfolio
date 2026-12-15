@@ -24,7 +24,15 @@ const corsHeaders = {
   'Content-Type': 'application/json',
 };
 
-exports.handler = async (event, context) => {
+// What a visitor types goes into an HTML email. Unescaped, anyone could put
+// their own links, images or fake text in the inbox under this form's name.
+const HTML_ESCAPES = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+const escapeHtml = (text) => text.replace(/[&<>"']/g, (char) => HTML_ESCAPES[char]);
+
+// Non-strings would crash the email template, and blank text is no answer.
+const isFilled = (value) => typeof value === 'string' && value.trim() !== '';
+
+exports.handler = async (event) => {
   const ip = event.requestContext?.identity?.sourceIp || 'unknown';
   // Handle CORS preflight requests
   if (event.httpMethod === 'OPTIONS') {
@@ -54,7 +62,7 @@ exports.handler = async (event, context) => {
     const { name, email, service, message } = JSON.parse(event.body);
 
     // Validation
-    if (!name || !email || !service || !message) {
+    if (![name, email, service, message].every(isFilled)) {
       return {
         statusCode: 400,
         headers: {
@@ -88,6 +96,13 @@ exports.handler = async (event, context) => {
       };
     }
 
+    const safe = {
+      name: escapeHtml(name),
+      email: escapeHtml(email),
+      service: escapeHtml(service),
+      message: escapeHtml(message).replace(/\n/g, '<br>'),
+    };
+
     // Send email using Resend
     const { data, error } = await resend.emails.send({
       from: 'Commission Form <noreply@taoseto.com>', 
@@ -100,23 +115,23 @@ exports.handler = async (event, context) => {
           </h2>
           
           <div style="background-color: #f8f9fa; padding: 20px; border-radius: 8px; margin: 20px 0;">
-            <p><strong>Name:</strong> ${name}</p>
-            <p><strong>Email:</strong> <a href="mailto:${email}">${email}</a></p>
-            <p><strong>Service:</strong> <span style="background-color: #007bff; color: white; padding: 2px 8px; border-radius: 4px;">${service}</span></p>
+            <p><strong>Name:</strong> ${safe.name}</p>
+            <p><strong>Email:</strong> <a href="mailto:${safe.email}">${safe.email}</a></p>
+            <p><strong>Service:</strong> <span style="background-color: #007bff; color: white; padding: 2px 8px; border-radius: 4px;">${safe.service}</span></p>
           </div>
-          
+
           <div style="margin: 20px 0;">
             <h3 style="color: #333;">Message:</h3>
             <div style="background-color: #fff; border-left: 4px solid #007bff; padding: 15px; margin: 10px 0; border-radius: 0 4px 4px 0;">
-              ${message.replace(/\n/g, '<br>')}
+              ${safe.message}
             </div>
           </div>
-          
+
           <hr style="margin: 30px 0; border: none; border-top: 1px solid #ddd;">
-          
+
           <div style="text-align: center; color: #666; font-size: 12px;">
             <p>This email was sent from your commission form</p>
-            <p>Reply directly to this email to contact ${name}</p>
+            <p>Reply directly to this email to contact ${safe.name}</p>
           </div>
         </div>
       `,
