@@ -5,9 +5,11 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist'] },
+  // Old/ is parked code that nothing imports or deploys.
+  { ignores: ['dist', 'Old'] },
   {
     files: ['**/*.{js,jsx}'],
+    ignores: ['lambda_functions/**'],
     languageOptions: {
       ecmaVersion: 2020,
       globals: globals.browser,
@@ -34,5 +36,15 @@ export default [
         { allowConstantExport: true },
       ],
     },
+  },
+  // The contact backend and its Lambda copies run on Node as CommonJS, not
+  // in the browser.
+  {
+    files: ['lambda_functions/**/*.js', '**/*.cjs'],
+    languageOptions: {
+      globals: globals.node,
+      sourceType: 'commonjs',
+    },
+    rules: js.configs.recommended.rules,
   },
 ]
