@@ -72,16 +72,7 @@ input, textarea, select {
   min-height: 100dvh;
 }
 
-#contact * {
-  transition: color var(--duration-base) ease-in-out;
-}
-
-#contact.is-faded * {
-  color: transparent;
-}
-
-/* Honour the OS "reduce motion" setting: the hero logo floats indefinitely,
-   which can trigger vestibular symptoms. Motion is removed rather than
+/* Honour the OS "reduce motion" setting. Motion is removed rather than
    shortened. */
 @media (prefers-reduced-motion: reduce) {
   *,

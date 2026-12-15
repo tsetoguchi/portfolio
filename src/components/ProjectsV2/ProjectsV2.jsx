@@ -101,7 +101,7 @@ export const ProjectsV2 = () => {
                 />
               </div>
               <div className={styles.projectText}>
-                <h3 className={styles.projectTitle}>{project.title}</h3>
+                <h2 className={styles.projectTitle}>{project.title}</h2>
                 <p className={styles.projectDescription}>{project.description}</p>
                 <p className={styles.projectMeta}>
                   <span>{project.year}</span>
