@@ -361,16 +361,19 @@ update_lambda_functions() {
     powershell -Command "Compress-Archive -Path '${TEMP_WIN}/resend_backend_lambda.js','${TEMP_WIN}/package.json','${TEMP_WIN}/node_modules' -DestinationPath '${TEMP_WIN}/contact-lambda.zip' -Force"
     powershell -Command "Compress-Archive -Path '${TEMP_WIN}/lambda_health.js','${TEMP_WIN}/package.json','${TEMP_WIN}/node_modules' -DestinationPath '${TEMP_WIN}/health-lambda.zip' -Force"
 
-    # Update Lambda functions
+    # Update Lambda functions. AWS answers with the function's whole config,
+    # RESEND_API_KEY included, so the reply is dropped; errors still show.
     aws lambda update-function-code \
         --function-name "${RESOURCE_PREFIX}-contact" \
         --zip-file "fileb://${TEMP_WIN}/contact-lambda.zip" \
-        --region $REGION
+        --region $REGION \
+        > /dev/null
 
     aws lambda update-function-code \
         --function-name "${RESOURCE_PREFIX}-health" \
         --zip-file "fileb://${TEMP_WIN}/health-lambda.zip" \
-        --region $REGION
+        --region $REGION \
+        > /dev/null
 
     # Clean up
     cd -
